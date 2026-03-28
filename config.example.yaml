@@ -551,12 +551,9 @@ checkpointer:
 
 # channels:
 #   # LangGraph Server URL for thread/message management (default: http://localhost:2024)
-#   # For Docker deployments, use the Docker service name instead of localhost:
-#   #   langgraph_url: http://langgraph:2024
-#   #   gateway_url: http://gateway:8001
-#   langgraph_url: http://localhost:2024
+#   langgraph_url: $LANGGRAPH_URL
 #   # Gateway API URL for auxiliary queries like /models, /memory (default: http://localhost:8001)
-#   gateway_url: http://localhost:8001
+#   gateway_url: $GATEWAY_URL
 #
 #   # Optional: default mobile/session settings for all IM channels
 #   session:
@@ -578,6 +575,16 @@ checkpointer:
 #     bot_token: $SLACK_BOT_TOKEN     # xoxb-...
 #     app_token: $SLACK_APP_TOKEN     # xapp-... (Socket Mode)
 #     allowed_users: []               # empty = allow all
+#
+#   jira:
+#     enabled: false
+#     # Jira webhooks are HTTP POST callbacks — they do NOT provide an SSE stream natively.
+#     # You need to deploy a webhook-to-SSE bridge service that receives Jira webhook POSTs
+#     # and re-publishes them as Server-Sent Events (event: jira, data: <webhook JSON>).
+#     # Point sse_url to that bridge's SSE endpoint.
+#     sse_url: $JIRA_WEBHOOK_SSE_URL       # SSE bridge endpoint (NOT a Jira URL directly)
+#     bot_account_id: "your-jira-bot-account-id"   # Jira account ID to watch for @mentions
+#     allowed_labels: []                    # Labels to match for task assignment events (empty = match all)
 #
 #   telegram:
 #     enabled: false
